@@ -274,7 +274,19 @@ function refresh() {
     validate();
     renderTable();
     updateControls();
+    fitTableHeight();
 }
+
+/* Cho đáy bảng (nơi có thanh scroll ngang) luôn nằm trong màn hình,
+   dù phía trên có nhiều dòng cảnh báo hay thanh công cụ */
+function fitTableHeight() {
+    const top = tableContainer.getBoundingClientRect().top + window.scrollY;
+    const h = Math.max(250, window.innerHeight - top - 24);
+    tableContainer.style.height = h + "px";
+    tableContainer.style.maxHeight = h + "px";
+}
+
+window.addEventListener("resize", fitTableHeight);
 
 function validate() {
     const colCount = currentData[0]?.length || 0;

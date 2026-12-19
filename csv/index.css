@@ -46,15 +46,15 @@ body {
 
 .table-wrapper {
     margin-top: 16px;
-    overflow: auto;
+    /* luôn hiện thanh scroll ngang, dọc chỉ hiện khi cần */
+    overflow-x: scroll;
+    overflow-y: auto;
+    /* chiều cao thật được index.js tính theo cửa sổ (fitTableHeight); 60vh chỉ là dự phòng */
     height: 60vh;
     max-height: 60vh;
-}
-
-/* giữ scrollbar luôn nhìn thấy */
-.table-wrapper::-webkit-scrollbar {
-    height: 14px;
-    width: 14px;
+    /* dùng thuộc tính chuẩn thay cho ::-webkit-scrollbar (rule đó làm thanh kéo biến mất) */
+    scrollbar-width: auto;
+    scrollbar-color: #888 #2a2a2a;
 }
 
 .table-wrapper table {
